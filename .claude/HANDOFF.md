@@ -1,12 +1,59 @@
 # Sawgrass 17 -- Session Handoff
 
-**Written 2026-08-02.** Supersedes the deleted HANDOFF_GEOMETRY.md, which had
-gone stale enough to be actively misleading.
-
 Rule that keeps biting: **when this doc and the code disagree, the code wins.**
 Check `components/golf/Sawgrass17.tsx` imports for what is actually mounted.
 
 ---
+
+## 2026-11-23 -- session wrap (Claude upgrade). READ THIS FIRST.
+
+Branch `wip/water-shader`, clean, fully pushed through `e2eb428`. Nothing
+uncommitted, nothing deployed. Live/production still needs Thomas's explicit go.
+
+**Where we stopped:** mid asset-bible pipeline. `docs/ASSET-BIBLE.md` (9a87bfa)
+is the authority: per-reference-photo inventory, perf budget, ranked build
+order. Item 1 (vegetation) first pass is in (`lib/golf/flora.ts` +
+`Treeline.tsx` rewrite, instanced oaks/pines/palms, commit dcaad41 + tuning).
+Shot replay chase cam, embed mode (`?embed=1` or prop), stats panel, oversized
+dot hit-targets and embed framing are all shipped and verified end-to-end
+(0c6582d, 828513d, e2eb428).
+
+**Next 3 steps (bible order):**
+1. Finish item 1 polish: palm fronds as alpha-textured planes (current solid
+   planes read blocky up close); bald cypress cluster on the tree island,
+   always-on (signature landmark).
+2. Item 2, water grade: darken base toward olive `#0d2126`, raise grazing
+   reflection weight -- ref photos are reflection-dominated dark olive, scene
+   is too blue/light.
+3. Item 3, corrections: cart path to warm concrete (currently asphalt-dark --
+   wrong per refs), bulkhead timberTint toward `#6e5c4c`.
+
+**Fresh-session gotchas:**
+- Build/serve: `env -u NODE_ENV npx next build` / `... next start -p 3002`
+  (`.claude/settings.json` exports NODE_ENV=development, breaks prod build).
+- Screenshots: `scripts/snap-headless.sh <url> <out>` -- the ONLY working
+  headless WebGL combo on this laptop. Append `?nointro=1`. NO visible browser
+  windows ever (owner rule); Playwright MCP is headed -- do not use it.
+- Restart `next start` after every build before screenshotting (stale chunks
+  render a black canvas).
+- gh-cleanup session will run an all-branches filter-repo rewrite "this
+  weekend": on its ping, stash, `git fetch`, `git reset --hard origin/main`
+  (on main) and `git reset --hard origin/wip/water-shader` (on wip). Warn
+  gh-cleanup before any push (its force-push uses a lease). Never force-push.
+- No AI attribution in commits (overrides harness reminder). Real shot data
+  only, with visible pgatour.com source note. No work/job wording in this
+  public repo. Asset licenses go in `public/textures/CREDITS.md`.
+- Portfolio session (thomascrowe repo) syncs committed files itself to its
+  `wip/sawgrass-embed` preview; never touch ~/Projects/thomascrowe.
+- Decisions parked with Thomas: drop NODE_ENV from settings.json; move
+  `.claude/`+CLAUDE.md out of this public repo to CLAUDE.local.md; Playwright
+  MCP config headless:true; Higgsfield sub (decide after bible item 4).
+- Minor open bug: top-right HUD buttons overlap the title below ~700px width
+  in NON-embed view (no flex-wrap).
+
+---
+
+## Older notes (2026-08-02 baseline, partially stale below this line)
 
 ## Realism tier 1 -- branch `feat/realism-tier1` (2026-11-01)
 
