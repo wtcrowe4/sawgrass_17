@@ -1,0 +1,46 @@
+{
+  "_comment": [
+    "Prop manifest for the ComfyUI pipeline. Each prop: a reference photo",
+    "(NEVER committed -- reference-photos/tournament and sawgrass-17-* are",
+    "gitignored Getty/licensed material), a Qwen Image Edit instruction that",
+    "produces an ORIGINAL isolated render, and a kind:",
+    "  glb       -> render -> birefnet cutout -> Hunyuan3D 2.0 -> GLB",
+    "  billboard -> render -> birefnet cutout -> RGBA PNG for a camera-facing",
+    "               impostor plane (fine for trees/crowd at tower distance).",
+    "Prompts deliberately ask for no logos/text: the repo is public and the",
+    "real build-out is covered in trademarks (THE PLAYERS, sponsors).",
+    "Seeds are fixed so reruns reproduce the committed assets."
+  ],
+  "props": {
+    "grandstand": {
+      "kind": "glb",
+      "ref": "reference-photos/tournament/gettyimages-2082122646-594x594.jpg",
+      "seed": 101,
+      "prompt": "Create a clean 3D product render of one single modular golf tournament grandstand building inspired by the stands in this photo: a long rectangular two-tier spectator structure with dark navy blue walls and skirt, white scaffold railings, rows of dark seats, and a flat white tarp canopy roof on slender posts. Show the whole building centered in a three-quarter view on a plain uniform light gray studio background with soft even daylight. No people, no text, no logos, no flags, no surroundings."
+    },
+    "tent": {
+      "kind": "glb",
+      "ref": "reference-photos/tournament/gettyimages-2113291318-594x594.jpg",
+      "seed": 202,
+      "prompt": "Create a clean 3D product render of one single white hospitality pavilion tent inspired by the tent row in this photo: a rectangular event marquee with crisp white peaked fabric roof ridges, white side walls, and a low dark base skirt. Show the whole tent centered in a three-quarter view on a plain uniform light gray studio background with soft even daylight. No people, no text, no logos, no flags, no surroundings."
+    },
+    "oak": {
+      "kind": "billboard",
+      "ref": "reference-photos/tournament/gettyimages-2082122646-594x594.jpg",
+      "seed": 303,
+      "prompt": "Isolate the large live oak tree from this photo as a single tree portrait: one wide-canopy southern live oak in full leaf with a thick dark trunk and sprawling branches, the whole tree visible from the base of the trunk to the top of the crown, centered, straight-on eye-level side view, on a plain uniform light gray background with soft even daylight. No ground, no grass, no water, no flowers, no people, no text."
+    },
+    "palm": {
+      "kind": "billboard",
+      "ref": "reference-photos/tournament/gettyimages-2113291472-594x594.jpg",
+      "seed": 404,
+      "prompt": "Isolate the tall cabbage palm tree from this photo as a single tree portrait: one sabal palmetto with a slender gray-brown fibrous trunk and a round crown of green fan-shaped fronds, the whole palm visible from the base of the trunk to the top of the crown, centered, straight-on eye-level side view, on a plain uniform light gray background with soft even daylight. No ground, no grass, no water, no people, no text."
+    },
+    "crowd": {
+      "kind": "billboard",
+      "ref": "reference-photos/sawgrass-17-crowd.webp",
+      "seed": 505,
+      "prompt": "Create a wide strip image of a dense golf tournament spectator crowd standing on flat ground, seen straight-on at eye level from across a pond, like the galleries in this photo: hundreds of tightly packed standing spectators in colorful casual summer clothing and caps, slightly hazy with distance, the crowd filling the bottom half of the frame with a plain uniform light gray background above their heads. No grandstands, no structures, no water, no text, no logos, no banners, no umbrellas."
+    }
+  }
+}
