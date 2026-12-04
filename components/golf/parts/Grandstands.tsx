@@ -249,7 +249,9 @@ function buildBoardTexture(): THREE.CanvasTexture | null {
   g.fillRect(0, 0, 256, 22);
   g.fillStyle = "#0a1626";
   g.font = "bold 14px sans-serif";
-  g.fillText("THE PLAYERS", 12, 16);
+  // Generic label -- repo is public, keep trademarks (tournament names,
+  // sponsor marks) out of rendered textures.
+  g.fillText("LEADERBOARD", 12, 16);
   // leaderboard rows: rank block, name bar, score block
   const rows = [
     ["#e8e9ec", "-12"], ["#e8e9ec", "-10"], ["#e8e9ec", "-9"],

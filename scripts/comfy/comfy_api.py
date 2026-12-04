@@ -22,8 +22,12 @@ import uuid
 CANDIDATE_URLS = [u for u in [os.environ.get("COMFY_URL"),
                               "http://100.90.102.98:8188"] if u]
 WIN_LOOPBACK = "http://127.0.0.1:8188"
-COMFY_DIR = os.environ.get(
-    "COMFY_DIR", "/mnt/c/ComfyUI/ComfyUI_windows_portable/ComfyUI")
+# The server is launched by run_comfy_shared.bat with
+#   --input-directory  C:\ComfyUI\shared\input
+#   --output-directory C:\ComfyUI\shared\output
+# NOT the portable install's own input/ and output/ folders.
+INPUT_DIR = os.environ.get("COMFY_INPUT_DIR", "/mnt/c/ComfyUI/shared/input")
+OUTPUT_DIR = os.environ.get("COMFY_OUTPUT_DIR", "/mnt/c/ComfyUI/shared/output")
 
 CLIENT_ID = str(uuid.uuid4())
 
@@ -77,7 +81,7 @@ def api_json(path, payload=None):
 def upload_input(src_path, dest_name=None):
     """Copy a file into ComfyUI's input/ folder. Returns the input name."""
     name = dest_name or os.path.basename(src_path)
-    dest = os.path.join(COMFY_DIR, "input", name)
+    dest = os.path.join(INPUT_DIR, name)
     shutil.copy2(src_path, dest)
     return name
 
@@ -126,7 +130,7 @@ def collect(outputs, dest_dir):
                 if not (isinstance(item, dict) and "filename" in item):
                     continue
                 sub = item.get("subfolder", "")
-                src = os.path.join(COMFY_DIR, "output", sub, item["filename"])
+                src = os.path.join(OUTPUT_DIR, sub, item["filename"])
                 if not os.path.exists(src):
                     print("[comfy] missing output file: %s" % src,
                           file=sys.stderr)
