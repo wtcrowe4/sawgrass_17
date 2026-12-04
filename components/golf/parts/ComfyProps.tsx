@@ -63,7 +63,7 @@ export function ComfyProps() {
           <Prop
             key={`stand-${i}`}
             url={GLB_STAND}
-            clamp={{ body: "structure", roof: "tarp", roofMinY: 0.78 }}
+            clamp={{ body: "structure", roof: "tarp", roofDot: -1, roofMinY: 0.58 }}
             height={2.9 * (cfg.scale ?? 1)}
             fitLength={cfg.len}
             yawOffset={STAND_YAW}
