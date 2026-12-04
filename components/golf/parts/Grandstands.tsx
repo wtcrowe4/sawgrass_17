@@ -55,7 +55,15 @@ export const STANDS: StandCfg[] = [
   // here) and spans north so the row ends near the videoboard.
   { x: 20.3, z: -13.0, len: 9.0, depth: 2.8, scale: 1.2 },
   { x: 20.8, z: -3.5, len: 8.5, depth: 3.0, scale: 1.3 },
+  // Infill so the west row reads as the near-continuous stadium wall of
+  // the aerials (getty 1248046004 / 2113291111) instead of three islands
+  { x: 21.0, z: 2.8, len: 7.5, depth: 2.8, scale: 1.25 },
   { x: 22.5, z: 10.5, len: 6.5, depth: 2.8, scale: 1.2 },
+  // East-bank stands between 16 green and 17 (getty 2113291111 / image7:
+  // long stands line the NE shore too). Strip between the lake edge
+  // (x ~ -21) and the 16 fairway (x ~ -24.5).
+  { x: -24.2, z: -8.0, len: 9.0, depth: 2.6, scale: 1.2 },
+  { x: -24.6, z: -17.5, len: 8.0, depth: 2.6, scale: 1.1 },
 ];
 
 // Hospitality suites -- west shore row + back-shore row flanking the
@@ -67,8 +75,13 @@ export const TENTS: { x: number; z: number }[] = [
   { x: 19.0, z: -26.0 },
   { x: 20.0, z: -29.5 },
   { x: 18.5, z: 13.5 },  // NW corner beside the north stand
+  // Back-shore marquee row: getty 2113291318 shows a CONTINUOUS line of
+  // white hospitality tents along the whole shore behind the green.
+  { x:  3.9, z: 10.9 },
   { x:  6.2, z: 10.4 },  // west of videoboard
   { x:  8.7, z: 11.0 },
+  { x: 11.3, z: 11.6 },
+  { x: 13.6, z: 12.3 },
 ];
 
 export function aimRotY(x: number, z: number, aim: { x: number; z: number }): number {
