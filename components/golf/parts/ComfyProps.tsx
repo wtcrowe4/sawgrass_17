@@ -21,12 +21,19 @@ import {
   Videoboard,
 } from "./Grandstands";
 import { TREE_ISLAND_CENTER } from "@/lib/golf/geometry";
+import { heightAt } from "@/lib/golf/elevation";
 
 const GLB_STAND = "/props/grandstand.glb";
 const GLB_TENT = "/props/tent.glb";
 const TEX_OAK = "/props/oak.webp";
 const TEX_PALM = "/props/palm.webp";
 const TEX_CROWD = "/props/crowd.webp";
+
+// Hunyuan3D keeps the reference render's three-quarter view, so the
+// long axis comes out on the 45-degree diagonal. Rotate it onto local x
+// before the length fit.
+const STAND_YAW = Math.PI / 4;
+const TENT_YAW = Math.PI / 4;
 
 // Standing-gallery strips on the spectator banks between the stands and
 // the water (crowd ref photo: dense gallery lines the whole west shore).
@@ -56,10 +63,11 @@ export function ComfyProps() {
           <Prop
             key={`stand-${i}`}
             url={GLB_STAND}
-            clamp={{ body: "structure", roof: "tarp" }}
+            clamp={{ body: "structure", roof: "tarp", roofMinY: 0.78 }}
             height={2.9 * (cfg.scale ?? 1)}
             fitLength={cfg.len}
-            position={[cfg.x, 0, cfg.z]}
+            yawOffset={STAND_YAW}
+            position={[cfg.x, heightAt(cfg.x, cfg.z), cfg.z]}
             rotationY={aimRotY(cfg.x, cfg.z, GREEN_AIM)}
           />
         ))}
@@ -69,7 +77,8 @@ export function ComfyProps() {
             url={GLB_TENT}
             clamp={{ body: "tarp", roofDot: 2 }}
             height={1.5}
-            position={[t.x, 0, t.z]}
+            yawOffset={TENT_YAW}
+            position={[t.x, heightAt(t.x, t.z), t.z]}
             rotationY={aimRotY(t.x, t.z, LAKE_AIM)}
           />
         ))}
@@ -85,7 +94,7 @@ export function ComfyProps() {
             key={`palm-${i}`}
             url={TEX_PALM}
             height={h}
-            position={[x, 0.01, z]}
+            position={[x, heightAt(x, z) + 0.01, z]}
             faceCamera
           />
         ))}
@@ -95,7 +104,7 @@ export function ComfyProps() {
             url={TEX_CROWD}
             height={h}
             widthScale={w}
-            position={[x, 0.01, z]}
+            position={[x, heightAt(x, z) + 0.01, z]}
             rotationY={aimRotY(x, z, GREEN_AIM)}
           />
         ))}

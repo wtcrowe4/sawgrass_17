@@ -29,6 +29,10 @@ interface PropProps {
   /** per-asset yaw correction, radians -- Hunyuan3D output orientation
    *  follows the reference photo's three-quarter view */
   yawOffset?: number;
+  /** fraction of the height to sink below ground. Hunyuan3D bakes a
+   *  thin ground-plane pancake under the object; burying it in the
+   *  terrain is cheaper than clipping it. Default 0.03. */
+  sinkFrac?: number;
 }
 
 export function Prop({
@@ -39,6 +43,7 @@ export function Prop({
   position,
   rotationY = 0,
   yawOffset = 0,
+  sinkFrac = 0.03,
 }: PropProps) {
   const { scene } = useGLTF(url, DRACO_PATH);
 
@@ -56,12 +61,12 @@ export function Prop({
     // sit the base on y=0 and center the footprint (pre-scale space)
     const center = new THREE.Vector3();
     box.getCenter(center);
-    root.position.set(-center.x, -box.min.y, -center.z);
+    root.position.set(-center.x, -box.min.y - sinkFrac * size.y, -center.z);
     const group = new THREE.Group();
     group.add(root);
     return { object: group, scale: [sx, sy, sz] as [number, number, number] };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scene, url, height, fitLength, yawOffset, clamp.body, clamp.roof]);
+  }, [scene, url, height, fitLength, yawOffset, sinkFrac, clamp.body, clamp.roof]);
 
   return (
     <group position={position} rotation={[0, rotationY, 0]} scale={scale}>

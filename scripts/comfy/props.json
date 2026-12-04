@@ -39,8 +39,8 @@
     "crowd": {
       "kind": "billboard",
       "ref": "reference-photos/sawgrass-17-crowd.webp",
-      "seed": 505,
-      "prompt": "Create a wide strip image of a dense golf tournament spectator crowd standing on flat ground, seen straight-on at eye level from across a pond, like the galleries in this photo: hundreds of tightly packed standing spectators in colorful casual summer clothing and caps, slightly hazy with distance, the crowd filling the bottom half of the frame with a plain uniform light gray background above their heads. No grandstands, no structures, no water, no text, no logos, no banners, no umbrellas."
+      "seed": 506,
+      "prompt": "Create a wide shallow strip image of a dense golf tournament gallery FACING the camera, like the spectators in this photo but seen from the front: a single long row of standing spectators about five people deep, colorful casual summer clothing and caps, sharp and evenly lit, their heads forming a clean crisp silhouette against a plain uniform light gray background that fills the whole frame above them, straight-on eye-level view. The crowd occupies only the bottom third of the frame. No haze, no grandstands, no structures, no water, no grass in front of them, no text, no logos, no banners, no umbrellas."
     }
   }
 }
