@@ -17,8 +17,8 @@ import { CrowdRows } from "./Crowd";
 // All positions in WORLD units. yds -> world: world.x = -x_yds*0.3,
 // world.z = -y_yds*0.3.  Pro tee center world ~ (0.67, -46).
 
-const GREEN_AIM = { x: 4.5, z: -5.5 };  // world green center -- stands face this
-const LAKE_AIM  = { x: 2.0, z: -15.0 }; // suites face the lake
+export const GREEN_AIM = { x: 4.5, z: -5.5 };  // world green center -- stands face this
+export const LAKE_AIM  = { x: 2.0, z: -15.0 }; // suites face the lake
 
 // Getty tournament refs (2082122646, 2205306924): stands are deep NAVY
 // lower walls with a white top-tier rail + white tarp roof and roof flags.
@@ -34,7 +34,7 @@ const SEAT_RISE = 1.1;
 const ROOF_H    = 2.3;
 const POST_R    = 0.05;
 
-interface StandCfg {
+export interface StandCfg {
   x: number;
   z: number;
   len: number;    // wu along the front edge
@@ -42,8 +42,9 @@ interface StandCfg {
   scale?: number; // vertical scale (main stand is taller)
 }
 
-// Grandstands (see layout notes above).
-const STANDS: StandCfg[] = [
+// Grandstands (see layout notes above). Exported so the generated-GLB
+// layer (ComfyProps) can reuse the surveyed positions.
+export const STANDS: StandCfg[] = [
   { x: 14.0, z: -51.5, len: 11.0, depth: 3.2, scale: 1.4 }, // main -- left of tee, SW of the cart path spur
   { x: -2.4, z: -50.5, len: 9.0, depth: 2.8, scale: 1.15 }, // behind pro tee
   { x: -8.2, z: -45.5, len: 5.5, depth: 2.4 },              // right of tee (E)
@@ -59,7 +60,7 @@ const STANDS: StandCfg[] = [
 
 // Hospitality suites -- west shore row + back-shore row flanking the
 // videoboard (getty 2113291318: white peaked tents line the shore behind green).
-const TENTS: { x: number; z: number }[] = [
+export const TENTS: { x: number; z: number }[] = [
   // Hospitality row south of the stadium row, west of the cart path
   { x: 19.2, z: -18.5 },
   { x: 18.8, z: -22.5 },
@@ -70,7 +71,7 @@ const TENTS: { x: number; z: number }[] = [
   { x:  8.7, z: 11.0 },
 ];
 
-function aimRotY(x: number, z: number, aim: { x: number; z: number }): number {
+export function aimRotY(x: number, z: number, aim: { x: number; z: number }): number {
   return Math.atan2(aim.x - x, aim.z - z);
 }
 

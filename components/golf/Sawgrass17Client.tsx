@@ -63,6 +63,9 @@ export function Sawgrass17Client() {
     const q = new URLSearchParams(window.location.search);
     if (q.has("nointro")) setNoIntro(true);
     if (q.has("nopost")) setNoPost(true);
+    // ?props=1 -- force the tournament dressing on, for headless
+    // before/after screenshots of the prop pipeline.
+    if (q.has("props")) setShowProps(true);
   }, []);
 
   const handleHover = useCallback((shot: Shot | null) => setHoveredShot(shot), []);
