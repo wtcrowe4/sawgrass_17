@@ -4,9 +4,10 @@
 // useGLTF with the VENDORED Draco decoder (public/draco/): drei defaults
 // to a CDN and a CDN fetch has already broken this scene once.
 //
-// Hunyuan3D meshes come out at arbitrary scale in an arbitrary-ish
-// orientation, so the loader normalises: uniform-scale to a target
-// height, drop the base to y=0, then apply position/rotation.
+// Hunyuan3D meshes come out at arbitrary scale and an arbitrary yaw, so
+// the loader normalises: optional yaw correction, scale so the bounding
+// box hits a target height (optionally a target length along local x),
+// then base on y=0, footprint centered on the origin.
 
 import { useMemo } from "react";
 import * as THREE from "three";
@@ -18,39 +19,52 @@ const DRACO_PATH = "/draco/";
 interface PropProps {
   url: string;
   clamp: ClampSpec;
-  /** target world-unit height of the object's bounding box */
+  /** target world-unit height of the bounding box */
   height: number;
+  /** optional target world-unit length along the model's local x axis
+   *  (applied after yawOffset); depth follows the height scale */
+  fitLength?: number;
   position: [number, number, number];
   rotationY?: number;
-  /** extra non-uniform stretch applied after the height fit */
-  stretch?: [number, number, number];
+  /** per-asset yaw correction, radians -- Hunyuan3D output orientation
+   *  follows the reference photo's three-quarter view */
+  yawOffset?: number;
 }
 
-export function Prop({ url, clamp, height, position, rotationY = 0, stretch }: PropProps) {
+export function Prop({
+  url,
+  clamp,
+  height,
+  fitLength,
+  position,
+  rotationY = 0,
+  yawOffset = 0,
+}: PropProps) {
   const { scene } = useGLTF(url, DRACO_PATH);
 
-  const object = useMemo(() => {
+  const { object, scale } = useMemo(() => {
     const root = scene.clone(true);
     clampToPalette(root, clamp);
+    root.rotation.y = yawOffset;
+    root.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(root);
     const size = new THREE.Vector3();
     box.getSize(size);
-    const s = size.y > 0 ? height / size.y : 1;
-    root.scale.setScalar(s);
-    // re-measure after scaling to sit the base on y=0
-    const box2 = new THREE.Box3().setFromObject(root);
-    root.position.y = -box2.min.y;
-    // center x/z on the origin so placement coords mean "footprint center"
+    const sy = size.y > 0 ? height / size.y : 1;
+    const sx = fitLength && size.x > 0 ? fitLength / size.x : sy;
+    const sz = sy;
+    // sit the base on y=0 and center the footprint (pre-scale space)
     const center = new THREE.Vector3();
-    box2.getCenter(center);
-    root.position.x = -center.x;
-    root.position.z = -center.z;
-    return root;
+    box.getCenter(center);
+    root.position.set(-center.x, -box.min.y, -center.z);
+    const group = new THREE.Group();
+    group.add(root);
+    return { object: group, scale: [sx, sy, sz] as [number, number, number] };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scene, url, height, clamp.body, clamp.roof]);
+  }, [scene, url, height, fitLength, yawOffset, clamp.body, clamp.roof]);
 
   return (
-    <group position={position} rotation={[0, rotationY, 0]} scale={stretch ?? [1, 1, 1]}>
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
       <primitive object={object} />
     </group>
   );

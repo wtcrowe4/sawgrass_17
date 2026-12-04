@@ -273,7 +273,7 @@ function buildBoardTexture(): THREE.CanvasTexture | null {
   return tex;
 }
 
-function Videoboard() {
+export function Videoboard() {
   const boardTex = useMemo(() => buildBoardTexture(), []);
   const x = 1.5;
   const z = 10.8;
