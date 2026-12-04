@@ -26,9 +26,9 @@
     },
     "oak": {
       "kind": "billboard",
-      "ref": "reference-photos/tournament/gettyimages-2082122646-594x594.jpg",
-      "seed": 303,
-      "prompt": "Isolate the large live oak tree from this photo as a single tree portrait: one wide-canopy southern live oak in full leaf with a thick dark trunk and sprawling branches, the whole tree visible from the base of the trunk to the top of the crown, centered, straight-on eye-level side view, on a plain uniform light gray background with soft even daylight. No ground, no grass, no water, no flowers, no people, no text."
+      "ref": "reference-photos/tournament/gettyimages-2205293816-594x594.jpg",
+      "seed": 307,
+      "prompt": "Isolate the large tree from this photo as a single tree portrait: one old southern live oak with a thick dark trunk and long sprawling twisted branches that are mostly bare, carrying only sparse small tufts of green leaves near the branch tips so the branch structure stays visible through the crown, the whole tree visible from the base of the trunk to the top of the crown, centered, straight-on eye-level side view, on a plain uniform light gray background with soft even daylight. No ground, no grass, no water, no flowers, no people, no text."
     },
     "palm": {
       "kind": "billboard",
