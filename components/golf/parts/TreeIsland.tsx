@@ -32,12 +32,15 @@ const FLOWER_RING: [number, number, number][] = [
 ];
 
 interface TreeIslandProps {
-  /** Show the oak + bloom ring (props layer). The mound itself is terrain
-   *  and always renders. */
+  /** Show the bloom ring + shrubs (props layer). The mound itself is
+   *  terrain and always renders. */
   showTree?: boolean;
+  /** Show the blob-geometry oak. Off when ComfyProps renders the
+   *  generated oak billboard instead. */
+  showOak?: boolean;
 }
 
-export function TreeIsland({ showTree = true }: TreeIslandProps) {
+export function TreeIsland({ showTree = true, showOak = true }: TreeIslandProps) {
   const moundGeo = useMemo(() => {
     const geo = new THREE.ShapeGeometry(makeTreeIslandShape(), 4);
     geo.rotateX(-Math.PI / 2);
@@ -60,6 +63,8 @@ export function TreeIsland({ showTree = true }: TreeIslandProps) {
       {showTree && (
         <>
         {/* oak trunk + irregular canopy blobs */}
+        {showOak && (
+        <>
         <mesh geometry={trunkGeo} position={[CX, ISLAND_Y + 1.3, CZ]} castShadow>
           <meshStandardMaterial color="#4a3a28" roughness={0.95} metalness={0.0} />
         </mesh>
@@ -72,6 +77,8 @@ export function TreeIsland({ showTree = true }: TreeIslandProps) {
         <mesh geometry={canopyGeo} position={[CX - 1.0, ISLAND_Y + 3.5, CZ - 0.4]} scale={[1.0, 0.75, 0.9]} castShadow={false}>
           <meshStandardMaterial color="#1c3a24" roughness={1.0} metalness={0.0} />
         </mesh>
+        </>
+        )}
         <mesh geometry={shrubGeo} position={[CX + 1.3, ISLAND_Y + 0.4, CZ - 0.8]} castShadow={false}>
           <meshStandardMaterial color="#24482a" roughness={1.0} metalness={0.0} />
         </mesh>

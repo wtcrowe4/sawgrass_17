@@ -8,6 +8,49 @@ Check `components/golf/Sawgrass17.tsx` imports for what is actually mounted.
 
 ---
 
+## Prop pipeline -- branch `feat/comfy-props` (2026-12-04)
+
+Tier 2 item 6 done, with LOCAL ComfyUI instead of Higgsfield. PR open,
+never merged by the agent.
+
+Chain: reference photo -> Qwen Image Edit 2511 + Lightning 4-step
+("isolated product-style render of ONE <prop>", original output, no
+trademarks) -> BiRefNet cutout -> Hunyuan3D 2.0 GLB (stands, tents) or
+billboard impostor webp (oak, palm, crowd strips). Everything under
+`scripts/comfy/` (README there), reproducible via fixed seeds in
+`props.json`. Assets in `public/props/` (~930 KB total).
+
+Scene side: `Prop.tsx` (useGLTF + VENDORED Draco at `public/draco/`,
+scale/yaw normalise, 3% sink, heightAt grounding), `paletteClamp.ts`
+(vertex-colour clamp, roofDot + roofMinY split for navy-walls/white-
+roof), `Billboard.tsx` (alphaTest impostor), `ComfyProps.tsx`
+(placements; replaces the box `<Grandstands />` mount -- that component
+is kept unmounted as fallback, its Videoboard still renders).
+TreeIsland blob oak off behind `showOak` (billboard oak instead).
+
+Hard-won ComfyUI facts (also in scripts/comfy/README.md):
+- The live server uses `C:\ComfyUI\shared\{input,output,user}` (see
+  run_comfy_shared.bat), NOT the portable install's own folders.
+- JoinImageWithAlpha INVERTS the mask (mask = region to remove).
+- Hunyuan3D v2 checkpoint (`hunyuan3d-dit-v2_fp16.safetensors`, 4.9 GB)
+  was downloaded 2026-12-04 into portable models/checkpoints; picked up
+  without a server restart. Output is geometry-only, POSITION-only, at
+  the reference view's yaw, with a ground-pancake under the object.
+- Tailscale shields-up kills the tailnet URL from WSL in the evenings;
+  comfy_api.py falls back to `curl.exe` interop automatically.
+
+Screenshot note: `?props=1` forces the dressing on. Production server
+must be started with NODE_ENV=production (a dev-value env var in the
+shell breaks `next build`'s prerender step). Kill a stale server with
+`fuser -k 3002/tcp` -- pkill by name self-matches the command string,
+and `next build` under a still-running old server serves a torn .next
+(blank canvas).
+
+Knobs if stands look off: `roofMinY` (white bleed), simplify ratio in
+optimize step (tearing vs weight), STAND_YAW, sinkFrac.
+
+---
+
 ## Realism tier 1 -- branch `feat/realism-tier1` (2026-11-01)
 
 Unmerged, unpushed, awaiting review. All three tier-1 items are in.
@@ -181,7 +224,7 @@ list starts where it does.
    and forced to 0 over the island.
 5. **Bunker sand.** Flat cream at the moment. Wants a sand normal map, a darker
    lip, and rake lines. Small mesh, high per-pixel payoff on close shots.
-6. **Higgsfield prop pipeline.** `Prop` component (useGLTF + Draco + shadow
+6. **[DONE on feat/comfy-props -- local ComfyUI, 2026-12-04]** **Prop pipeline.** `Prop` component (useGLTF + Draco + shadow
    flags) and the palette-clamping material override. Generated props must be
    forced into the scene palette or they read as pasted-in stickers.
    **Vendor the Draco decoder to `public/draco/`** -- drei defaults to a CDN and
