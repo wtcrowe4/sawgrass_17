@@ -39,10 +39,26 @@ const TENT_YAW = Math.PI / 4;
 // the water (crowd ref photo: dense gallery lines the whole west shore).
 // [x, z, height, widthScale]
 const CROWD_STRIPS: [number, number, number, number][] = [
+  // west shore -- near-continuous gallery line (getty 2113291246/2266061676:
+  // the banks are packed solid, not dotted with clusters)
+  [18.4, -16.5, 0.62, 1.1],
   [17.6, -9.0, 0.62, 1.0],
   [16.9, -1.5, 0.62, 1.1],
   [15.4, 6.0, 0.62, 0.9],
-  [3.0, -48.2, 0.62, 1.2], // behind the tee
+  [14.8, 9.5, 0.62, 0.9],
+  [16.5, -23.0, 0.62, 1.0], // in front of the hospitality row
+  // back shore, in front of the marquee row
+  [-2.5, 9.6, 0.62, 1.0],
+  [4.6, 9.2, 0.62, 1.1],
+  // east bank, in front of the 16/17 stands
+  [-21.6, -5.5, 0.62, 1.1],
+  [-22.1, -13.0, 0.62, 1.0],
+  [-21.3, -21.0, 0.62, 0.9],
+  // tee complex
+  [3.0, -48.2, 0.62, 1.2],  // behind the tee
+  [-3.5, -48.8, 0.62, 1.0],
+  [9.5, -49.5, 0.62, 1.0],
+  [12.5, -47.5, 0.62, 0.9], // below the main stand
 ];
 
 // Shoreline palms -- sabal palmettos accent the treeline (getty refs).
