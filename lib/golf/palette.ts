@@ -30,8 +30,10 @@ export const PALETTE = {
   sand:         "#e2d4a8",
   asphalt:      "#2c2c2e",
   asphaltEdge:  "#3a3a3c",
-  timber:       "#6a5340", // bulkhead planks
-  timberDark:   "#4a3a2c", // bulkhead shadow / waterline
+  // Darkened 2026-12-04: under the warm directional the old values read
+  // bright orange; the refs (getty 2082122646) show dark weathered planks.
+  timber:       "#55422f", // bulkhead planks
+  timberDark:   "#3a2d20", // bulkhead shadow / waterline
 
   // --- Tournament dressing (props layer) ---
   structure:    "#1c2b4d", // TPC navy
@@ -40,9 +42,11 @@ export const PALETTE = {
   accent:       "#f2c744", // flag yellow
 
   // --- Shoreline planting (spectator side, per the 2026 refs) ---
-  flowerRed:    "#a3313a",
-  flowerRose:   "#b8474f",
-  flowerCoral:  "#c2564a",
+  // Desaturated 2026-12-04: the band read as a hot-pink ribbon from the
+  // tower cam; the refs show a deeper, quieter red.
+  flowerRed:    "#8c3138",
+  flowerRose:   "#9c4348",
+  flowerCoral:  "#a44f43",
   bedMulch:     "#3a2c22",
 
   // --- Vegetation ---

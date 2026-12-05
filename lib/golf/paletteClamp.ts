@@ -16,7 +16,11 @@ export interface ClampSpec {
   body: PaletteKey;
   /** Optional palette key for up-facing surfaces (tarp roofs). */
   roof?: PaletteKey;
-  /** world-normal.y above this counts as roof. Default 0.65. */
+  /** world-normal.y above this counts as roof. Default 0.65.
+   *  Set to -1 to make the roof a pure HEIGHT band (every vertex above
+   *  roofMinY): on Hunyuan voxel meshes the normal test speckles white
+   *  across stair-stepped walls, while a height band reads like the real
+   *  stands -- white tarp + top-tier rail over navy walls. */
   roofDot?: number;
   /** roof colour only above this fraction of the mesh's height.
    *  Keeps up-facing seat decks and voxel stair-steps on the walls from

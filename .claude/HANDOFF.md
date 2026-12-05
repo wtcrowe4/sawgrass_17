@@ -8,10 +8,28 @@ Check `components/golf/Sawgrass17.tsx` imports for what is actually mounted.
 
 ---
 
+## Prop accuracy pass -- branch `feat/prop-accuracy` (2026-12-04)
+
+Audit of the scene against reference-photos/ (incl. tournament/) after
+PR #1 merged. Fixes, each with a cmp-NN side-by-side in screenshots/:
+
+1. Stand clamp: roofDot -1 = pure HEIGHT band (top ~42% white) -- the
+   normal test speckled white across Hunyuan voxel stair-steps.
+2. Layout: 2 east-bank stands between 16 green and 17 (strip between
+   lake edge x~-21 and 16 fairway x~-24.5), west-row infill stand,
+   back-shore marquee row extended to 5 tents.
+3. Crowds: 15 gallery strips ring the lake (west/back/east/tee).
+4. Island oak regenerated sparse/bare (seed 307, ref 2205293816).
+5. Palette: timber darkened + TIMBER_TINT multiply over the plank tile
+   (read orange under the warm sun), flower band desaturated.
+
+Known remaining gap: water colour/reflection (bright blue vs the dark
+reflective refs) -- parked, `wip/water-shader` branch exists.
+
 ## Prop pipeline -- branch `feat/comfy-props` (2026-12-04)
 
-Tier 2 item 6 done, with LOCAL ComfyUI instead of Higgsfield. PR open,
-never merged by the agent.
+Tier 2 item 6 done, with LOCAL ComfyUI instead of Higgsfield. PR #1
+MERGED by Thomas 2026-12-04.
 
 Chain: reference photo -> Qwen Image Edit 2511 + Lightning 4-step
 ("isolated product-style render of ONE <prop>", original output, no

@@ -37,7 +37,11 @@ const CAP_BOARD_WU  = 0.14;  // wu -- width of the horizontal coping board
 const PLANK_TILE_WU = 1.6;   // wu of shoreline per texture repeat (~16 planks)
 const STAIN_V       = 0.15;  // v of the waterline stain's top edge in the image
 
-const TIMBER_COLOR = "#6a5340"; // fallback before the texture resolves
+const TIMBER_COLOR = "#55422f"; // fallback before the texture resolves
+// Multiply tint over the honey-tan tile: the refs (getty 2082122646) show
+// darker, grayer weathered planks, and under the warm directional the
+// untinted texture read bright orange.
+const TIMBER_TINT = "#a08e7a";
 
 // Cap heights sit just BELOW the surface each wall retains, so the land mesh
 // hides the inner edge of the coping board and only the outer rim shows.
@@ -236,7 +240,7 @@ export function Bulkhead() {
     <group name="bulkhead">
       <mesh geometry={geo} castShadow receiveShadow>
         <meshStandardMaterial
-          color={maps ? "#ffffff" : TIMBER_COLOR}
+          color={maps ? TIMBER_TINT : TIMBER_COLOR}
           map={maps?.map ?? undefined}
           normalMap={maps?.normalMap ?? undefined}
           normalScale={new THREE.Vector2(0.8, 0.8)}
