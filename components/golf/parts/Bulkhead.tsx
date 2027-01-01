@@ -10,6 +10,7 @@ import {
   offsetPolygon,
 } from "@/lib/golf/geometry";
 import { WATER_Y } from "@/lib/golf/types";
+import { PALETTE } from "@/lib/golf/palette";
 import { SHORE_ARCS } from "@/lib/golf/shore";
 
 // Bulkhead -- timber retaining walls around every land/water boundary.

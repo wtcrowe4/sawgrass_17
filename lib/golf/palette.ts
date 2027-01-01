@@ -24,6 +24,8 @@ export const PALETTE = {
   // --- Sky / atmosphere. fog MUST match the horizon or the terrain edge
   //     reads as a hard line against the background. ---
   sky:          "#e0a878",
+  skyMid:       "#c9a88f", // dome mid-band, horizon -> zenith transition
+  skyZenith:    "#7d94ab", // muted golden-hour blue overhead
   fog:          "#dba57e",
 
   // --- Hard surfaces ---
@@ -47,6 +49,7 @@ export const PALETTE = {
   flowerRed:    "#8c3138",
   flowerRose:   "#9c4348",
   flowerCoral:  "#a44f43",
+  bedFoliage:   "#39552f", // leaf green between bloom masses
   bedMulch:     "#3a2c22",
 
   // --- Vegetation ---

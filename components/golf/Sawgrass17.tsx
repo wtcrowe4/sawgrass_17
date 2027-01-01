@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Canvas, useThree, useFrame } from "@react-three/fiber";
 import { OrbitControls, Environment, ContactShadows } from "@react-three/drei";
 import { EffectComposer, Bloom, SMAA, Vignette } from "@react-three/postprocessing";
@@ -10,6 +10,8 @@ import { Green } from "./parts/Green";
 import { Bulkhead } from "./parts/Bulkhead";
 import { Water } from "./parts/Water";
 import { Terrain } from "./parts/Terrain";
+import { SkyDome } from "./parts/SkyDome";
+import { Treeline } from "./parts/Treeline";
 import { TeeAreas } from "./parts/TeeAreas";
 import { CartPath } from "./parts/CartPath";
 import { Pin } from "./parts/Pin";
@@ -25,6 +27,7 @@ import { ComfyProps } from "./parts/ComfyProps";
 import { StandingCrowds } from "./parts/Crowd";
 import { TracerPlane } from "./parts/TracerPlane";
 import { Hole16 } from "./parts/Hole16";
+import { ReplayRig } from "./parts/ReplayRig";
 
 import { PALETTE } from "@/lib/golf/palette";
 import type { Shot } from "@/lib/golf/types";
@@ -48,6 +51,17 @@ export interface Sawgrass17Props {
   showProps?: boolean;
   /** Postprocessing stack. ?nopost=1 disables for A/B. */
   post?: boolean;
+  /** Shot being replayed with the chase cam, or null. */
+  replayShot?: Shot | null;
+  /** Replay finished (camera is back). */
+  onReplayDone?: () => void;
+  /** Landing dot clicked. */
+  onSelectShot?: (shot: Shot) => void;
+  /** Slow idle orbit (embed mode). Stops the moment the user grabs the view. */
+  autoRotate?: boolean;
+  /** Embed framing: orbit target pulled toward the green and tighter zoom
+   *  limits, so narrow portfolio panes keep the island centered. */
+  embed?: boolean;
 }
 
 // --- Camera config ------------------------------------------------------------
@@ -57,6 +71,8 @@ export interface Sawgrass17Props {
 // upper-center. Full tee->green tracer story is visible.
 const DEFAULT_CAMERA_POS = new THREE.Vector3(0, 20, -64);
 const DEFAULT_TARGET = new THREE.Vector3(3.5, 0, -24);
+// Embed panes are tall and narrow; keep the island centered when orbiting.
+const EMBED_TARGET = new THREE.Vector3(3.8, 0, -14);
 const FOV = 42;
 
 const INTRO_DURATION = 3.0;
@@ -150,17 +166,31 @@ interface SceneProps {
   splatUrl?: string;
   showProps: boolean;
   post: boolean;
+  replayShot?: Shot | null;
+  onReplayDone?: () => void;
+  onSelectShot?: (shot: Shot) => void;
+  autoRotate?: boolean;
+  embed?: boolean;
 }
 
-function Scene({ shots, pin, onHoverShot, showSatellite, satRotation, traceMode, onTracePoint, intro, showSplat, splatUrl, showProps, post }: SceneProps) {
+function Scene({ shots, pin, onHoverShot, showSatellite, satRotation, traceMode, onTracePoint, intro, showSplat, splatUrl, showProps, post, replayShot, onReplayDone, onSelectShot, autoRotate, embed }: SceneProps) {
   useCinematicIntro(intro);
   useDebugCamera();
+  // Idle orbit runs until the user takes the view; a replay pauses it too.
+  const [grabbed, setGrabbed] = useState(false);
 
   return (
     <>
       {/* Golden hour sky -- warm peach haze, fog fades terrain into it */}
       <color attach="background" args={[PALETTE.sky]} />
       <fog attach="fog" args={[PALETTE.fog, 110, 320]} />
+      {/* Gradient dome over the flat background colour; horizon still
+          matches fog so the terrain edge keeps fading cleanly. */}
+      <SkyDome />
+      {/* Distant silhouette treeline -- always on, NOT part of the props
+          toggle. The horizon band and the water's reflection content both
+          come from this. */}
+      <Treeline />
       <Lighting />
       {/* HDR environment -- sunset sky drives warm water reflections.
           Vendored locally: preset="sunset" fetches from a CDN at runtime
@@ -225,7 +255,10 @@ function Scene({ shots, pin, onHoverShot, showSatellite, satRotation, traceMode,
       )}
       <SatelliteOverlay visible={showSatellite ?? false} rotDeg={satRotation ?? 0} />
       <TracerPlane active={traceMode ?? false} onPoint={onTracePoint ?? (() => {})} />
-      <Tracers shots={shots} onHoverShot={onHoverShot} />
+      <Tracers shots={shots} onHoverShot={onHoverShot} onSelectShot={onSelectShot} />
+      {replayShot && (
+        <ReplayRig key={replayShot.id} shot={replayShot} onDone={onReplayDone ?? (() => {})} />
+      )}
       {/* Post -- DEFAULT OFF. Measured 2026-08-01: attaching EffectComposer
           flattens the lake from the reflector's blue depth to dead grey.
           MeshReflectorMaterial runs its own render pass, which the composer's
@@ -245,14 +278,17 @@ function Scene({ shots, pin, onHoverShot, showSatellite, satRotation, traceMode,
       </EffectComposer>
       )}
       <OrbitControls
-        target={DEFAULT_TARGET}
+        target={embed ? EMBED_TARGET : DEFAULT_TARGET}
         enablePan={false}
         enableDamping
         dampingFactor={0.06}
+        autoRotate={!!autoRotate && !grabbed && !replayShot}
+        autoRotateSpeed={0.45}
+        onStart={() => setGrabbed(true)}
         minPolarAngle={Math.PI * 0.08}
         maxPolarAngle={Math.PI * 0.52}
-        minDistance={15}
-        maxDistance={150}
+        minDistance={embed ? 12 : 15}
+        maxDistance={embed ? 90 : 150}
         makeDefault
       />
     </>
@@ -273,6 +309,11 @@ export function Sawgrass17({
   splatUrl,
   showProps = false,
   post = false,
+  replayShot = null,
+  onReplayDone,
+  onSelectShot,
+  autoRotate = false,
+  embed = false,
 }: Sawgrass17Props) {
   return (
     <Canvas
@@ -295,6 +336,11 @@ export function Sawgrass17({
         splatUrl={splatUrl}
         showProps={showProps}
         post={post}
+        replayShot={replayShot}
+        onReplayDone={onReplayDone}
+        onSelectShot={onSelectShot}
+        autoRotate={autoRotate}
+        embed={embed}
       />
     </Canvas>
   );
