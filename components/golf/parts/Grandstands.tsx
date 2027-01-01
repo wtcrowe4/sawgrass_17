@@ -17,8 +17,8 @@ import { CrowdRows } from "./Crowd";
 // All positions in WORLD units. yds -> world: world.x = -x_yds*0.3,
 // world.z = -y_yds*0.3.  Pro tee center world ~ (0.67, -46).
 
-const GREEN_AIM = { x: 4.5, z: -5.5 };  // world green center -- stands face this
-const LAKE_AIM  = { x: 2.0, z: -15.0 }; // suites face the lake
+export const GREEN_AIM = { x: 4.5, z: -5.5 };  // world green center -- stands face this
+export const LAKE_AIM  = { x: 2.0, z: -15.0 }; // suites face the lake
 
 // Getty tournament refs (2082122646, 2205306924): stands are deep NAVY
 // lower walls with a white top-tier rail + white tarp roof and roof flags.
@@ -34,7 +34,7 @@ const SEAT_RISE = 1.1;
 const ROOF_H    = 2.3;
 const POST_R    = 0.05;
 
-interface StandCfg {
+export interface StandCfg {
   x: number;
   z: number;
   len: number;    // wu along the front edge
@@ -42,8 +42,9 @@ interface StandCfg {
   scale?: number; // vertical scale (main stand is taller)
 }
 
-// Grandstands (see layout notes above).
-const STANDS: StandCfg[] = [
+// Grandstands (see layout notes above). Exported so the generated-GLB
+// layer (ComfyProps) can reuse the surveyed positions.
+export const STANDS: StandCfg[] = [
   { x: 14.0, z: -51.5, len: 11.0, depth: 3.2, scale: 1.4 }, // main -- left of tee, SW of the cart path spur
   { x: -2.4, z: -50.5, len: 9.0, depth: 2.8, scale: 1.15 }, // behind pro tee
   { x: -8.2, z: -45.5, len: 5.5, depth: 2.4 },              // right of tee (E)
@@ -54,23 +55,36 @@ const STANDS: StandCfg[] = [
   // here) and spans north so the row ends near the videoboard.
   { x: 20.3, z: -13.0, len: 9.0, depth: 2.8, scale: 1.2 },
   { x: 20.8, z: -3.5, len: 8.5, depth: 3.0, scale: 1.3 },
+  // Infill so the west row reads as the near-continuous stadium wall of
+  // the aerials (getty 1248046004 / 2113291111) instead of three islands
+  { x: 21.0, z: 2.8, len: 7.5, depth: 2.8, scale: 1.25 },
   { x: 22.5, z: 10.5, len: 6.5, depth: 2.8, scale: 1.2 },
+  // East-bank stands between 16 green and 17 (getty 2113291111 / image7:
+  // long stands line the NE shore too). Strip between the lake edge
+  // (x ~ -21) and the 16 fairway (x ~ -24.5).
+  { x: -24.2, z: -8.0, len: 9.0, depth: 2.6, scale: 1.2 },
+  { x: -24.6, z: -17.5, len: 8.0, depth: 2.6, scale: 1.1 },
 ];
 
 // Hospitality suites -- west shore row + back-shore row flanking the
 // videoboard (getty 2113291318: white peaked tents line the shore behind green).
-const TENTS: { x: number; z: number }[] = [
+export const TENTS: { x: number; z: number }[] = [
   // Hospitality row south of the stadium row, west of the cart path
   { x: 19.2, z: -18.5 },
   { x: 18.8, z: -22.5 },
   { x: 19.0, z: -26.0 },
   { x: 20.0, z: -29.5 },
   { x: 18.5, z: 13.5 },  // NW corner beside the north stand
+  // Back-shore marquee row: getty 2113291318 shows a CONTINUOUS line of
+  // white hospitality tents along the whole shore behind the green.
+  { x:  3.9, z: 10.9 },
   { x:  6.2, z: 10.4 },  // west of videoboard
   { x:  8.7, z: 11.0 },
+  { x: 11.3, z: 11.6 },
+  { x: 13.6, z: 12.3 },
 ];
 
-function aimRotY(x: number, z: number, aim: { x: number; z: number }): number {
+export function aimRotY(x: number, z: number, aim: { x: number; z: number }): number {
   return Math.atan2(aim.x - x, aim.z - z);
 }
 
@@ -249,7 +263,9 @@ function buildBoardTexture(): THREE.CanvasTexture | null {
   g.fillRect(0, 0, 256, 22);
   g.fillStyle = "#0a1626";
   g.font = "bold 14px sans-serif";
-  g.fillText("THE PLAYERS", 12, 16);
+  // Generic label -- repo is public, keep trademarks (tournament names,
+  // sponsor marks) out of rendered textures.
+  g.fillText("LEADERBOARD", 12, 16);
   // leaderboard rows: rank block, name bar, score block
   const rows = [
     ["#e8e9ec", "-12"], ["#e8e9ec", "-10"], ["#e8e9ec", "-9"],
@@ -270,7 +286,7 @@ function buildBoardTexture(): THREE.CanvasTexture | null {
   return tex;
 }
 
-function Videoboard() {
+export function Videoboard() {
   const boardTex = useMemo(() => buildBoardTexture(), []);
   const x = 1.5;
   const z = 10.8;

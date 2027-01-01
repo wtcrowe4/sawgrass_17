@@ -74,6 +74,9 @@ export function Sawgrass17Client({ embed: embedProp = false }: Sawgrass17ClientP
     if (q.has("nointro")) setNoIntro(true);
     if (q.has("nopost")) setNoPost(true);
     if (q.has("embed")) setEmbedParam(true);
+    // ?props=1 -- force the tournament dressing on, for headless
+    // before/after screenshots of the prop pipeline.
+    if (q.has("props")) setShowProps(true);
   }, []);
   const embed = embedProp || embedParam;
 

@@ -23,7 +23,7 @@ import { FlowerBed } from "./parts/FlowerBed";
 import { GrassApproach } from "./parts/GrassApproach";
 import { IslandBunker } from "./parts/IslandBunker";
 import { GaussianSplat } from "./parts/GaussianSplat";
-import { Grandstands } from "./parts/Grandstands";
+import { ComfyProps } from "./parts/ComfyProps";
 import { StandingCrowds } from "./parts/Crowd";
 import { TracerPlane } from "./parts/TracerPlane";
 import { Hole16 } from "./parts/Hole16";
@@ -224,7 +224,8 @@ function Scene({ shots, pin, onHoverShot, showSatellite, satRotation, traceMode,
           would hover over the sloped bank now that the water sits lower. The
           bank + flower bed + bulkhead cover the edge. File kept. */}
       <FlowerBed />
-      <TreeIsland showTree={showProps} />
+      {/* blob oak off: ComfyProps renders the generated oak billboard */}
+      <TreeIsland showTree={showProps} showOak={false} />
       <Water />
       <Green />
       <Bulkhead />
@@ -237,7 +238,10 @@ function Scene({ shots, pin, onHoverShot, showSatellite, satRotation, traceMode,
         <>
           <Hole16 />
           <Trees />
-          <Grandstands />
+          {/* generated GLB stands/tents + billboard oak/palms/crowds
+              (scripts/comfy pipeline). Box-geometry <Grandstands /> is
+              kept unmounted as the fallback. */}
+          <ComfyProps />
           <StandingCrowds />
         </>
       )}
